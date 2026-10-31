@@ -34,8 +34,18 @@ Local desktop and emulated-phone tests and a live emulated-phone account test ch
 
 ## Digital input example
 
-Select **Run D2 input example**, then toggle **D2 input high**. The firmware reads the simulated Uno D2 input and copies its logical state to the D13 LED. Each simulator window has its own input. The switch supplies a driven high or low level; it does not model floating pins, voltage, resistors, contact bounce, wiring or electrical damage. **Save D2 example C** places the corresponding source in My files for inspection in Text; an existing file requires confirmation. This app runs the included compiled HEX and does not compile that source.
+Select **Run D2 input example**, then toggle **D2 input high**. The firmware reads the simulated Uno D2 input and copies its logical state to the D13 LED. Each simulator window has its own input. The switch supplies a driven high or low level; it does not model floating pins, voltage, resistors, contact bounce, wiring or electrical damage. **Save example C** places the selected bundled example’s C source in My files for inspection in Text; an existing file requires confirmation. This app runs the included compiled HEX and does not compile that source.
 
 The included HEX was produced from `examples/digital-input.c` with `avr-gcc -mmcu=atmega328p -Os -o digital-input.elf examples/digital-input.c` and `avr-objcopy -O ihex -R .eeprom digital-input.elf examples/digital-input.hex` (GCC 7.3.0 and binutils 2.26.20160125 here). Local desktop, emulated-phone and 4K and live emulated-phone account tests cover changing D2, the real AVR firmware and LED, independent windows, stop/restart, saving source and HEX, sync, fresh-session reopen and serial echo. This is not a physical-phone or hardware test.
 
 Firmware saves capture the selected HEX, destination and prior version when Save is pressed. If a new image is loaded or the filename is edited while storage responds, the earlier save remains separate. Overwrite checks use metadata, and an immediate conflict is reported for resolution in Files.
+
+Select Blink, Serial Echo or D2, then choose **Save example C** to save the C
+source that produced that bundled firmware. Choose another filename or folder
+under Save location. The button is disabled for arbitrary opened HEX files
+because their source cannot be inferred. Changing the C file does not change
+the running firmware: compilation is not available here yet. Local desktop,
+emulated-phone and 4K and live emulated-phone account tests cover all three
+source files, a firmware change while source saving is delayed, serial echo,
+D2 behavior and reopening source in Text. Conflict responses for source and
+serial saves were injected in separate local and live phone-sized checks.
