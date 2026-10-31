@@ -15,7 +15,7 @@ append a newline. Send accepts up to 256 UTF-8 bytes at a time. The 1,024-byte
 input queue waits for the emulated receiver to
 be enabled and for the firmware to read each byte. A full queue keeps the
 unsent text; restarting clears the queue. Queued does not mean the firmware
-has read the bytes. This is digital GPIO visualization, not analog or
+has read the bytes. **Save serial output** stores a snapshot of the visible decoded output as a `.txt` file in My files. Open it in Text Editor or choose another folder before saving. The monitor retains only the most recent 32,768 UTF-16 code units and warns when earlier output was trimmed; starting or restarting firmware clears it. This is not a complete raw-byte or timestamped serial recording. This is digital GPIO visualization, not analog or
 mixed-signal circuit simulation. Additional peripheral models remain future
 work.
 
@@ -29,3 +29,5 @@ To rebuild the bundled serial example with an AVR toolchain, run
 `avr-gcc -mmcu=atmega328p -Os -o serial-echo.elf examples/serial-echo.c`
 followed by `avr-objcopy -O ihex -R .eeprom serial-echo.elf examples/serial-echo.hex`.
 The ELF is an intermediate build artifact and is not needed at runtime.
+
+Local desktop and emulated-phone tests and a live emulated-phone account test check Unicode echo, saving the visible output, cancellation and output arriving during save, sync and opening the captured snapshot in Text. The bounded buffer has a separate Unicode-boundary unit test.
