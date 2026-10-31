@@ -1,1 +1,1 @@
-{"workers":{"avr":"worker.mjs"},"assets":["examples/blink.hex","examples/blink.c","examples/blink.ino"]}
+{"workers":{"avr":"worker.mjs"},"assets":["examples/blink.hex","examples/blink.c","examples/blink.ino","examples/serial-echo.hex","examples/serial-echo.c"]}

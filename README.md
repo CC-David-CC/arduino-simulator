@@ -7,12 +7,25 @@ Intel HEX firmware image from My files or run the bundled Blink example. Upload 
 
 `examples/blink.c` was compiled for a 16 MHz ATmega328P with avr-gcc and
 `avr-objcopy -O ihex -R .eeprom`. `blink.ino` illustrates the equivalent
-Arduino sketch; this app does not yet compile sketches. This is digital GPIO
-visualization, not analog or mixed-signal circuit simulation. UART transmit is
-displayed; serial input and additional peripheral models remain future work.
+Arduino sketch; this app does not yet compile sketches. **Run Serial Echo
+example** runs the included `serial-echo.c` firmware, configured for a 16 MHz
+clock and 9600 baud. Enter text in the serial monitor and choose Send or press
+Enter; the example echoes it. The monitor encodes and decodes UTF-8 and can
+append a newline. Send accepts up to 256 UTF-8 bytes at a time. The 1,024-byte
+input queue waits for the emulated receiver to
+be enabled and for the firmware to read each byte. A full queue keeps the
+unsent text; restarting clears the queue. Queued does not mean the firmware
+has read the bytes. This is digital GPIO visualization, not analog or
+mixed-signal circuit simulation. Additional peripheral models remain future
+work.
 
 Build dependencies: `npm ci --prefix apps/system/arduino-simulator --ignore-scripts`.
 The pinned AVR8js and Wokwi Elements packages are MIT licensed. The example
 firmware is included intentionally so the simulator works without a compiler.
 
 Local and live desktop and emulated-phone tests cover the example LED, upload, invalid firmware, independent windows, saving and account sync, and reopening in a fresh browser session. Only the supported ATmega328P firmware and modeled peripherals are represented; physical-phone touch and hardware behavior remain unverified.
+
+To rebuild the bundled serial example with an AVR toolchain, run
+`avr-gcc -mmcu=atmega328p -Os -o serial-echo.elf examples/serial-echo.c`
+followed by `avr-objcopy -O ihex -R .eeprom serial-echo.elf examples/serial-echo.hex`.
+The ELF is an intermediate build artifact and is not needed at runtime.
