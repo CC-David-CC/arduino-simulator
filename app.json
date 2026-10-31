@@ -1,0 +1,1 @@
+{"workers":{"avr":"worker.mjs"},"assets":["examples/blink.hex","examples/blink.c","examples/blink.ino"]}
