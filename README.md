@@ -31,3 +31,9 @@ followed by `avr-objcopy -O ihex -R .eeprom serial-echo.elf examples/serial-echo
 The ELF is an intermediate build artifact and is not needed at runtime.
 
 Local desktop and emulated-phone tests and a live emulated-phone account test check Unicode echo, saving the visible output, cancellation and output arriving during save, sync and opening the captured snapshot in Text. The bounded buffer has a separate Unicode-boundary unit test.
+
+## Digital input example
+
+Select **Run D2 input example**, then toggle **D2 input high**. The firmware reads the simulated Uno D2 input and copies its logical state to the D13 LED. Each simulator window has its own input. The switch supplies a driven high or low level; it does not model floating pins, voltage, resistors, contact bounce, wiring or electrical damage. **Save D2 example C** places the corresponding source in My files for inspection in Text; an existing file requires confirmation. This app runs the included compiled HEX and does not compile that source.
+
+The included HEX was produced from `examples/digital-input.c` with `avr-gcc -mmcu=atmega328p -Os -o digital-input.elf examples/digital-input.c` and `avr-objcopy -O ihex -R .eeprom digital-input.elf examples/digital-input.hex` (GCC 7.3.0 and binutils 2.26.20160125 here). Local desktop, emulated-phone and 4K and live emulated-phone account tests cover changing D2, the real AVR firmware and LED, independent windows, stop/restart, saving source and HEX, sync, fresh-session reopen and serial echo. This is not a physical-phone or hardware test.
