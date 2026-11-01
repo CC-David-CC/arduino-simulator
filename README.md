@@ -144,3 +144,10 @@ example, sending a message and saving the visible output to My files. Local
 registered-account desktop and emulated-phone tests ran the real AVR echo,
 saved and synced the output, reopened it in Text in a fresh browser session,
 and closed the simulator. Physical touch and hardware timing are unverified.
+
+Closing a simulator with text still in the serial input asks for confirmation,
+even when the output was already saved. Choosing Keep editing retains the text;
+it has not been sent or saved. This protection applies to closing the app
+window, not a browser reload or crash. Local desktop and emulated-phone
+registered-account tests also ran the real echo firmware, saved and synced the
+output, and reopened it in Text from a fresh browser session.

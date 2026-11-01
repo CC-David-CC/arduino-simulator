@@ -13,7 +13,7 @@ export function mount(host){
   const inputD2=document.createElement('input'),inputLabel=make('label','arduino-input-label','D2 input high');inputD2.type='checkbox';inputD2.setAttribute('aria-label','D2 input high');inputLabel.prepend(inputD2);inputD2.addEventListener('change',()=>worker?.postMessage({type:'input-d2',high:inputD2.checked}));
   const serialInput=appInput('Serial input',''),newline=document.createElement('input'),serialLabel=make('label','arduino-serial-label','Add newline');serialInput.maxLength=255;serialInput.placeholder='Send text to the simulated board';newline.type='checkbox';newline.checked=true;serialLabel.prepend(newline);
   const state=w.arduinoSimulator??={hex:'',name:'Blink example',path:null,version:null,sourceKey:null},path=appInput('Firmware save path','/Blink.hex'),sourcePath=appInput('Example C save path','/Example.c');let worker=null,disposed=false,generation=0,loadSerial=0,firmwareSerial=0,saving=false,serialId=0,pendingSerial=null,savedSerial='',followSerial=true,decoder=new TextDecoder(),unwatch=()=>{},watchSerial=0,checkSerial=0;
-  Object.defineProperty(state,'saving',{configurable:true,enumerable:true,get:()=>saving||!!serial.textContent&&serial.textContent!==savedSerial});
+  Object.defineProperty(state,'saving',{configurable:true,enumerable:true,get:()=>saving||!!serialInput.value||!!serial.textContent&&serial.textContent!==savedSerial});
   const valid=()=>!disposed&&!host.signal.aborted&&owner===signedInSubject(),tell=message=>{if(valid())status.textContent=message;};
   let recoveryTarget=null;const retry=textButton('Retry saved firmware',()=>{if(recoveryTarget)void open(recoveryTarget,{initialLoad:true});});retry.hidden=true;
   function clearRecovery(){recoveryTarget=null;retry.hidden=true;}
