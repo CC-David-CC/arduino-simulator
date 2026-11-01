@@ -151,3 +151,10 @@ it has not been sent or saved. This protection applies to closing the app
 window, not a browser reload or crash. Local desktop and emulated-phone
 registered-account tests also ran the real echo firmware, saved and synced the
 output, and reopened it in Text from a fresh browser session.
+
+Only one folder picker can be active in each simulator window. If the filename
+or simulation changes while choosing, the late folder choice is ignored and
+the user can choose again. Saves wait for that picker to close. Local desktop
+and emulated-phone account tests ran two independent AVR echo windows, tested
+filename and board changes during selection, and reopened the separate synced
+serial outputs in a fresh browser session. Physical touch remains unverified.
