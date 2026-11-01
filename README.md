@@ -122,3 +122,11 @@ latch or an input pull-up. The simulation does not model the analog current or
 brightness of a physical Uno LED. Local desktop and emulated-phone account
 tests run actual AVR instructions for both input pull-up and output-high,
 then save, sync and reopen the firmware; physical hardware is not tested.
+
+If the restored firmware cannot be read because storage is temporarily
+unavailable or the copies conflict, **Retry saved firmware** lets you try again
+without choosing the file again. Invalid or missing firmware still clears the
+broken reference. Starting an example or successfully saving different firmware
+clears the retry target. Local registered-account desktop and phone-sized tests
+used an injected temporary error, the actual AVR Blink firmware, sync, retry,
+and window close/reopen; conflict retry and physical touch remain unverified.
