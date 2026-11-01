@@ -49,3 +49,5 @@ emulated-phone and 4K and live emulated-phone account tests cover all three
 source files, a firmware change while source saving is delayed, serial echo,
 D2 behavior and reopening source in Text. Conflict responses for source and
 serial saves were injected in separate local and live phone-sized checks.
+
+Firmware, example C source, and serial output replacement use desktop confirmations. Cancelling keeps the existing file; a file changed while confirmation is open is not overwritten. The simulation does not establish physical wiring or hardware fidelity.
