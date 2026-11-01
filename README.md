@@ -103,3 +103,11 @@ or another firmware file; save it to My files to restore it after a refresh.
 Desktop and emulated-phone tests exercise invalid and missing firmware, the
 simulated Blink LED, server sync and refresh. Physical touch and hardware
 behavior remain unverified.
+
+The serial output can receive keyboard focus for scrolling. After scrolling up,
+**Jump to latest** returns to the end and resumes following incoming output;
+scrolling back to the bottom also resumes following. A local real-firmware
+account test covers mouse and emulated-phone scrolling, the jump control,
+server sync and reopening the captured output in Text. This does not establish
+physical-phone behavior or real-time timing: the simulation runs in bounded
+browser-worker batches, and execution speed depends on the device.
