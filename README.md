@@ -51,3 +51,13 @@ D2 behavior and reopening source in Text. Conflict responses for source and
 serial saves were injected in separate local and live phone-sized checks.
 
 Firmware, example C source, and serial output replacement use desktop confirmations. Cancelling keeps the existing file; a file changed while confirmation is open is not overwritten. The simulation does not establish physical wiring or hardware fidelity.
+
+A local layout-recovery candidate updates the saved firmware reference when a
+HEX file is opened or saved and clears it when a bundled example is selected.
+Previously, opening a HEX from Files and then selecting an example could cause
+the earlier HEX to start again after refresh. Local desktop, emulated-phone and
+4K account tests cover the real AVR worker, D2 input and LED, an example after
+an opened HEX, refresh/sign-in behavior, firmware sync and worker cleanup. The
+previous source fails the stale-reference check. Unsaved example selection and
+live microcontroller state are not persisted across a refresh; reopen the HEX
+or choose an example to start again. This candidate has not been deployed.
