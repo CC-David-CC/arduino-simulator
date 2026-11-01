@@ -73,3 +73,8 @@ an opened HEX, refresh/sign-in behavior, firmware sync and worker cleanup. The
 previous source fails the stale-reference check. Unsaved example selection and
 live microcontroller state are not persisted across a refresh; reopen the HEX
 or choose an example to start again. A public phone-sized account check passed.
+
+Closing the window during a firmware, example-source or serial-output save
+asks for confirmation. A write already sent to storage may still complete if
+you choose to close; keep the window open until saving finishes for a clear
+result.
