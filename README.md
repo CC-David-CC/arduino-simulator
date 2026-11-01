@@ -130,3 +130,11 @@ broken reference. Starting an example or successfully saving different firmware
 clears the retry target. Local registered-account desktop and phone-sized tests
 used an injected temporary error, the actual AVR Blink firmware, sync, retry,
 and window close/reopen; conflict retry and physical touch remain unverified.
+
+A **Try a digital input** lesson explains the D2 example and saving its source.
+D13 also has an on/off text label, so interpreting the simulated output does not
+rely on LED color. When stopped, the label says the simulation is stopped;
+this is not a measurement of a physical pin. Local registered-account desktop
+and emulated-phone tests ran the real D2 firmware, checked both LED states,
+independent windows, stop/restart, source and firmware sync, and fresh reopen.
+Physical touch and hardware behavior remain unverified.
