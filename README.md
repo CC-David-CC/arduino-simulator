@@ -82,3 +82,8 @@ result.
 Enter used to finish input-method composition stays with the keyboard and does
 not send serial input. Press Enter again or select Send after composition.
 Firmware may have its own character and encoding limitations.
+
+The operation status remains visible while scrolling the simulator, including
+on narrow screens, so file and simulation errors are not hidden below the
+controls. The status is announced to assistive technology. The desktop and
+emulated-phone account workflows test visibility after an invalid HEX upload.
