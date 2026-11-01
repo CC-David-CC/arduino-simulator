@@ -138,3 +138,9 @@ this is not a measurement of a physical pin. Local registered-account desktop
 and emulated-phone tests ran the real D2 firmware, checked both LED states,
 independent windows, stop/restart, source and firmware sync, and fresh reopen.
 Physical touch and hardware behavior remain unverified.
+
+The in-app **Try serial echo** exercise explains the included 9600-baud
+example, sending a message and saving the visible output to My files. Local
+registered-account desktop and emulated-phone tests ran the real AVR echo,
+saved and synced the output, reopened it in Text in a fresh browser session,
+and closed the simulator. Physical touch and hardware timing are unverified.
