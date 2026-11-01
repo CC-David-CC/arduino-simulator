@@ -96,3 +96,10 @@ real Serial Echo firmware, cancel a replacement and a HEX open, save and append
 output, and confirm a restart. Closing also asks before discarding unsaved serial output; cancelling keeps the
 window open, while a saved and unchanged monitor closes without that warning.
 A page reload does not preserve the monitor, and physical hardware is untested.
+
+If a window starts with a missing or invalid HEX file, the broken restore
+reference is cleared and the source file is left unchanged. Choose an example
+or another firmware file; save it to My files to restore it after a refresh.
+Desktop and emulated-phone tests exercise invalid and missing firmware, the
+simulated Blink LED, server sync and refresh. Physical touch and hardware
+behavior remain unverified.
