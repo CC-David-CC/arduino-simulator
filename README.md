@@ -111,3 +111,8 @@ account test covers mouse and emulated-phone scrolling, the jump control,
 server sync and reopening the captured output in Text. This does not establish
 physical-phone behavior or real-time timing: the simulation runs in bounded
 browser-worker batches, and execution speed depends on the device.
+
+A conflict or temporary storage error during firmware restore retains the
+saved reference, so it can be recovered later. Local account tests inject both
+failures and check that the reference remains; they do not model every server
+outage. Missing or invalid HEX continues to clear the broken reference.
