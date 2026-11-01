@@ -116,3 +116,9 @@ A conflict or temporary storage error during firmware restore retains the
 saved reference, so it can be recovered later. Local account tests inject both
 failures and check that the reference remains; they do not model every server
 outage. Missing or invalid HEX continues to clear the broken reference.
+
+The D13 indicator shows a digital driven-high output, rather than the PORT
+latch or an input pull-up. The simulation does not model the analog current or
+brightness of a physical Uno LED. Local desktop and emulated-phone account
+tests run actual AVR instructions for both input pull-up and output-high,
+then save, sync and reopen the firmware; physical hardware is not tested.
