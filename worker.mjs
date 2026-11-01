@@ -2,11 +2,11 @@ import {CPU,avrInstruction,AVRIOPort,portBConfig,portCConfig,portDConfig,AVRTime
 import {parseHex} from './intelhex.mjs';
 let cpu=null,serial=null,portD=null,timer=null,epoch=0,receive=[];
 function stop(){epoch++;clearTimeout(timer);timer=null;cpu=null;serial=null;portD=null;receive=[];}
-function start(hex,inputHigh){
+function start(hex,inputHigh,inputD3High){
   stop();const flash=parseHex(hex),words=new Uint16Array(flash.length/2);
   for(let i=0;i<words.length;i++)words[i]=flash[2*i]|flash[2*i+1]<<8;
   cpu=new CPU(words);const chip=cpu,portB=new AVRIOPort(chip,portBConfig);
-  new AVRIOPort(chip,portCConfig);portD=new AVRIOPort(chip,portDConfig);portD.setPin(2,!!inputHigh);
+  new AVRIOPort(chip,portCConfig);portD=new AVRIOPort(chip,portDConfig);portD.setPin(2,!!inputHigh);portD.setPin(3,!!inputD3High);
   new AVRTimer(chip,timer0Config);new AVRTimer(chip,timer1Config);new AVRTimer(chip,timer2Config);
   serial=new AVRUSART(chip,usart0Config,16000000);let last=-1,output=[];
   serial.onByteTransmit=value=>{output.push(value);};
@@ -27,4 +27,4 @@ function start(hex,inputHigh){
   }catch(error){stop();postMessage({type:'error',message:String(error?.message||error)});}}
   run();
 }
-onmessage=event=>{try{const m=event.data;if(m?.type==='start')start(m.hex,m.inputHigh);else if(m?.type==='input-d2'&&portD)portD.setPin(2,!!m.high);else if(m?.type==='stop'){stop();postMessage({type:'stopped'});}else if(m?.type==='serial'&&serial){const data=m.bytes;if(!(data instanceof Uint8Array)||data.length>256||receive.length+data.length>1024){postMessage({type:'serial-queued',id:m.id,accepted:false});return;}receive.push(...data);postMessage({type:'serial-queued',id:m.id,accepted:true});}}catch(error){stop();postMessage({type:'error',message:String(error?.message||error)});}};
+onmessage=event=>{try{const m=event.data;if(m?.type==='start')start(m.hex,m.inputHigh,m.inputD3High);else if(m?.type==='input-d2'&&portD)portD.setPin(2,!!m.high);else if(m?.type==='input-d3'&&portD)portD.setPin(3,!!m.high);else if(m?.type==='stop'){stop();postMessage({type:'stopped'});}else if(m?.type==='serial'&&serial){const data=m.bytes;if(!(data instanceof Uint8Array)||data.length>256||receive.length+data.length>1024){postMessage({type:'serial-queued',id:m.id,accepted:false});return;}receive.push(...data);postMessage({type:'serial-queued',id:m.id,accepted:true});}}catch(error){stop();postMessage({type:'error',message:String(error?.message||error)});}};

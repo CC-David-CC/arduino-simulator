@@ -1,1 +1,1 @@
-{"workers":{"avr":"worker.mjs"},"assets":["examples/blink.hex","examples/blink.c","examples/blink.ino","examples/serial-echo.hex","examples/serial-echo.c","examples/digital-input.c","examples/digital-input.hex"]}
+{"workers":{"avr":"worker.mjs"},"assets":["examples/blink.hex","examples/blink.c","examples/blink.ino","examples/serial-echo.hex","examples/serial-echo.c","examples/digital-input.c","examples/digital-input.hex","examples/two-input-and.c","examples/two-input-and.hex"]}

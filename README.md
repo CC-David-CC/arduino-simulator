@@ -158,3 +158,22 @@ the user can choose again. Saves wait for that picker to close. Local desktop
 and emulated-phone account tests ran two independent AVR echo windows, tested
 filename and board changes during selection, and reopened the separate synced
 serial outputs in a fresh browser session. Physical touch remains unverified.
+
+**Run two-input AND example** runs actual compiled ATmega328P firmware. D13 is
+on only when both the driven D2 and D3 controls are high; try all four switch
+combinations. The controls are ideal driven digital levels, including low when
+unchecked; floating pins, wiring and analog electrical behavior are not
+modeled. **Save example C** and **Save firmware** keep the source and HEX in My
+files. Editing the saved source does not rebuild the firmware in this app.
+Local registered-account desktop and emulated-phone tests exercised all four
+cases, stop/restart, server synchronization, and reopening the firmware in a
+fresh session. Physical hardware, physical touch, and real-time timing remain
+unverified.
+
+The included `examples/two-input-and.hex` was built from its adjacent C source
+with AVR GCC 7.3.0 and AVR GNU objcopy 2.26.20160125:
+
+```sh
+avr-gcc -Os -mmcu=atmega328p examples/two-input-and.c -o /tmp/two-input-and.elf
+avr-objcopy -O ihex -R .eeprom /tmp/two-input-and.elf examples/two-input-and.hex
+```
