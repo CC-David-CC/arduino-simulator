@@ -52,7 +52,7 @@ serial saves were injected in separate local and live phone-sized checks.
 
 Firmware, example C source, and serial output replacement use desktop confirmations. Cancelling keeps the existing file; a file changed while confirmation is open is not overwritten. The simulation does not establish physical wiring or hardware fidelity.
 
-The local candidate displays a persistent notice when My files detects that
+The app displays a persistent notice when My files detects that
 the opened or saved firmware changed, was deleted, or has conflicting copies.
 The emulator keeps the previously loaded bytes until another firmware is
 opened or an example is selected. Detection depends on mirror synchronization;
