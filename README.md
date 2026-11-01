@@ -87,3 +87,12 @@ The operation status remains visible while scrolling the simulator, including
 on narrow screens, so file and simulation errors are not hidden below the
 controls. The status is announced to assistive technology. The desktop and
 emulated-phone account workflows test visibility after an invalid HEX upload.
+
+Starting or restarting firmware asks before clearing serial output that has not
+been saved. Save serial output first to keep the visible text in My files; if more
+text arrives afterward, it again counts as unsaved. The confirmation also covers
+output received while it is open. Local desktop and emulated-phone tests use the
+real Serial Echo firmware, cancel a replacement and a HEX open, save and append
+output, and confirm a restart. Closing also asks before discarding unsaved serial output; cancelling keeps the
+window open, while a saved and unchanged monitor closes without that warning.
+A page reload does not preserve the monitor, and physical hardware is untested.
