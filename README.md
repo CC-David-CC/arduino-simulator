@@ -52,6 +52,13 @@ serial saves were injected in separate local and live phone-sized checks.
 
 Firmware, example C source, and serial output replacement use desktop confirmations. Cancelling keeps the existing file; a file changed while confirmation is open is not overwritten. The simulation does not establish physical wiring or hardware fidelity.
 
+The local candidate displays a persistent notice when My files detects that
+the opened or saved firmware changed, was deleted, or has conflicting copies.
+The emulator keeps the previously loaded bytes until another firmware is
+opened or an example is selected. Detection depends on mirror synchronization;
+it is not an instantaneous server notification. Switching to an example or
+closing the window releases the file watch.
+
 Layout recovery updates the saved firmware reference when a
 HEX file is opened or saved and clears it when a bundled example is selected.
 Previously, opening a HEX from Files and then selecting an example could cause

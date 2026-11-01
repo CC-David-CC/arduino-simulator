@@ -2,3 +2,4 @@
 .arduino-serial-label{display:flex;align-items:center;gap:6px;min-height:40px}.arduino-toolbar .arduino-serial-label input{flex:none;min-height:auto;width:20px;height:20px}@media(max-width:600px){.arduino-toolbar button,.arduino-toolbar input{min-height:44px}.arduino-toolbar .arduino-serial-label input{min-height:20px}}
 
 .arduino-input-label{display:flex;align-items:center;gap:8px;min-height:44px}.arduino-input-label input{width:22px;height:22px}
+.arduino-file-warning{margin:0;padding:8px;border-left:4px solid #a36300;background:#fff4d6;color:#513400}
