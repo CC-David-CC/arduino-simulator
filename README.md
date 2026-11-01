@@ -78,3 +78,7 @@ Closing the window during a firmware, example-source or serial-output save
 asks for confirmation. A write already sent to storage may still complete if
 you choose to close; keep the window open until saving finishes for a clear
 result.
+
+Enter used to finish input-method composition stays with the keyboard and does
+not send serial input. Press Enter again or select Send after composition.
+Firmware may have its own character and encoding limitations.
