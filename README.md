@@ -59,6 +59,11 @@ opened or an example is selected. Detection depends on mirror synchronization;
 it is not an instantaneous server notification. Switching to an example or
 closing the window releases the file watch.
 
+The local serial-monitor candidate follows new output while scrolled to the
+bottom. Scrolling up pauses following so older output stays in view; returning
+to the bottom resumes it. The monitor is still a bounded text tail, and a long
+stream can remove older lines when that limit is reached.
+
 Layout recovery updates the saved firmware reference when a
 HEX file is opened or saved and clears it when a bundled example is selected.
 Previously, opening a HEX from Files and then selecting an example could cause
