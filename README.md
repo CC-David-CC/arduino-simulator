@@ -177,3 +177,13 @@ with AVR GCC 7.3.0 and AVR GNU objcopy 2.26.20160125:
 avr-gcc -Os -mmcu=atmega328p examples/two-input-and.c -o /tmp/two-input-and.elf
 avr-objcopy -O ihex -R .eeprom /tmp/two-input-and.elf examples/two-input-and.hex
 ```
+
+## Browser commands
+
+The signed-in desktop's in-page command registry provides `inspect`,
+`set-input` for simulated D2/D3, and `read-serial` for bounded retained serial
+text. Setting an input queues it for the worker; firmware reacts asynchronously.
+Starting or replacing firmware and saving remain normal user actions so the
+existing serial-output confirmation applies. Each open window has its own
+simulator. This is digital simulation, not an electrical measurement, physical
+hardware check or remote agent connection.
