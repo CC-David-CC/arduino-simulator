@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {appendSerial} from '../apps/system/arduino-simulator/serial-buffer.mjs';
+import {appendSerial} from "../../serial-buffer.mjs";
 assert.deepEqual(appendSerial('abc','de',5),{text:'abcde',truncated:false});
 assert.deepEqual(appendSerial('abc','def',5),{text:'bcdef',truncated:true});
 assert.deepEqual(appendSerial('a🚀','bc',3),{text:'bc',truncated:true});
