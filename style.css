@@ -3,4 +3,19 @@
 
 .arduino-input-label{display:flex;align-items:center;gap:8px;min-height:44px}.arduino-input-label input{width:22px;height:22px}
 .arduino-file-warning{margin:0;padding:8px;border-left:4px solid #a36300;background:#fff4d6;color:#513400}
-.arduino-status{position:sticky;top:-10px;z-index:1;padding:6px 8px;background:#eef3f9;color:#182536;border-radius:4px;flex:none}
+.arduino-simulator { scroll-padding-top: 4.5rem; }
+.arduino-led-display { flex: 1; min-width: 0; display: grid; align-content: center; gap: .5rem; }
+.arduino-led-state { margin: 0; overflow-wrap: anywhere; }
+.arduino-serial { overflow-wrap: anywhere; }
+.arduino-status {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex: none;
+  padding: .45rem .55rem;
+  border: 1px solid light-dark(#ced9e4, #56616c);
+  border-radius: .35rem;
+  background: light-dark(#eef3f9, #252a30);
+  color: light-dark(#182536, #f3f6f8);
+  overflow-wrap: anywhere;
+}
