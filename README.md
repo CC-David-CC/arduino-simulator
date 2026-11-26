@@ -1,5 +1,7 @@
 # Arduino Simulator
 
+[Galaxy S10+ walkthrough and WebOS Files verification](docs/webos-qa/PHONE.md)
+
 Runs ATmega328P machine code in an isolated browser worker using AVR8js and
 displays its digital pin 13 through Wokwi's Uno and LED elements. Each window
 owns its emulator and serial output; closing it terminates the worker. Open an
