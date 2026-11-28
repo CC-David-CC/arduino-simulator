@@ -27,4 +27,8 @@ function start(hex,inputHigh,inputD3High){
   }catch(error){stop();postMessage({type:'error',message:String(error?.message||error)});}}
   run();
 }
-onmessage=event=>{try{const m=event.data;if(m?.type==='start')start(m.hex,m.inputHigh,m.inputD3High);else if(m?.type==='input-d2'&&portD)portD.setPin(2,!!m.high);else if(m?.type==='input-d3'&&portD)portD.setPin(3,!!m.high);else if(m?.type==='stop'){stop();postMessage({type:'stopped'});}else if(m?.type==='serial'&&serial){const data=m.bytes;if(!(data instanceof Uint8Array)||data.length>256||receive.length+data.length>1024){postMessage({type:'serial-queued',id:m.id,accepted:false});return;}receive.push(...data);postMessage({type:'serial-queued',id:m.id,accepted:true});}}catch(error){stop();postMessage({type:'error',message:String(error?.message||error)});}};
+onmessage=event=>{try{const m=event.data;if(m?.type==='start')start(m.hex,m.inputHigh,m.inputD3High);else if(m?.type==='connect-switch'&&portD){
+  // Apply both levels between instruction batches so firmware sees one wiring change.
+  portD.setPin(2,!!m.d2);
+  portD.setPin(3,!!m.d3);
+}else if(m?.type==='input-d2'&&portD)portD.setPin(2,!!m.high);else if(m?.type==='input-d3'&&portD)portD.setPin(3,!!m.high);else if(m?.type==='stop'){stop();postMessage({type:'stopped'});}else if(m?.type==='serial'&&serial){const data=m.bytes;if(!(data instanceof Uint8Array)||data.length>256||receive.length+data.length>1024){postMessage({type:'serial-queued',id:m.id,accepted:false});return;}receive.push(...data);postMessage({type:'serial-queued',id:m.id,accepted:true});}}catch(error){stop();postMessage({type:'error',message:String(error?.message||error)});}};

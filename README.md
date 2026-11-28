@@ -189,3 +189,25 @@ Starting or replacing firmware and saving remain normal user actions so the
 existing serial-output confirmation applies. Each open window has its own
 simulator. This is digital simulation, not an electrical measurement, physical
 hardware check or remote agent connection.
+
+### Replay the editable switch circuit
+
+1. Select **Run D2 input example**. With **Switch connection** on D2,
+   toggle its checkbox low → high → low → high. The virtual LED and D13
+   text should follow off → on → off → on.
+2. Move the high switch to D3. D2 is now driven low. Toggle D3 low and
+   high. D13 should stay off. Reconnect the high switch to D2 and verify
+   D13 lights again. The selector and driven levels belong to this window.
+3. Save firmware to My files and open the HEX in a second simulator.
+   Its switch starts low. Toggle it independently. Use **Run Serial Echo
+   example** in that window, wait for `Echo ready`, then send `GPIO π`
+   with Add newline checked and verify the returned line.
+
+The fixture is the original paired C and compiled HEX from
+`65853479b5012598ba938b8ad5279c9285d6f95f`. SHA-256 of
+`examples/digital-input.hex` is
+`ddcb5dc906d2c45416fd04a859d72c2471acab3cf74ca383b398f27cf1c7f960`.
+The AVR toolchain recipe above rebuilds it. The switch writes PD2 or
+PD3 in AVR8js. The firmware reads PIND and writes PORTB. PB5 in driven
+output-high mode lights D13. The expandable second input remains available
+for the AND firmware.
