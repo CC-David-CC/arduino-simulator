@@ -26,3 +26,5 @@
   .arduino-wide-label { display: none; }
   .arduino-compact-label { display: inline; }
 }
+
+.arduino-simulator { color: var(--desktop-text, CanvasText); }

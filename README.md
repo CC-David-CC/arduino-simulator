@@ -211,3 +211,10 @@ The AVR toolchain recipe above rebuilds it. The switch writes PD2 or
 PD3 in AVR8js. The firmware reads PIND and writes PORTB. PB5 in driven
 output-high mode lights D13. The expandable second input remains available
 for the AND firmware.
+
+The automated Chromium scenario in `tests/browser/gpio_circuit.py` accepts
+a signed-in disposable WebOS page and a directory for screenshots. It
+uploads the pinned HEX through Files, synchronizes the browser mirror,
+uses the HEX picker, and checks both the board element and D13 text.
+It also exercises checksum rejection, two workers in separate windows,
+the four AND switch combinations, and exact UART echo.
